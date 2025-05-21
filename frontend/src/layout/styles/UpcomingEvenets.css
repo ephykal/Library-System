@@ -1,0 +1,99 @@
+/* .upcoming-events {
+  width: 98%;
+  height: fit-content;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--box-shodow);
+  background-color: var(--backgound-secondary);
+  margin-top: 1rem;
+}
+
+.upcoming-events-header-group {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+} */
+
+/* UpcomingEvenets.css */
+
+.upcoming-events {
+  background-color: #f8f9ff;
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1rem 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  max-width: 100%;
+}
+
+.upcoming-events-header-group {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.upcoming-events-header-group h2 {
+  font-size: 2rem;
+  color: #3626a7;
+  margin: 0;
+}
+
+.upcoming-events h3 {
+  color: #111;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.upcoming-events h4 {
+  margin-top: 1.5rem;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.upcoming-events-event {
+  list-style: none;
+  padding: 0;
+  margin-top: 0.5rem;
+  margin-left: 1rem;
+}
+
+.upcoming-events-event li {
+  margin: 0.5rem 0;
+  background-color: #ffffff;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #3626a7;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.upcoming-events-event p {
+  margin: 0;
+  font-size: 1rem;
+  color: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .upcoming-events {
+    padding: 1.5rem 1rem;
+  }
+
+  .upcoming-events-header-group h2 {
+    font-size: 1.5rem;
+  }
+
+  .upcoming-events h3 {
+    font-size: 1.2rem;
+  }
+
+  .upcoming-events h4 {
+    font-size: 1rem;
+  }
+
+  .upcoming-events-event p {
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,92 @@
+/* .modal-bg {
+  z-index: 1;
+  background-color: rgba(0, 0, 0, 0.2);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.modal {
+  z-index: 5;
+  width: 30%;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 16px;
+  box-shadow: var(--box-shadow);
+  background-color: var(--background-primary);
+  position: sticky;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding-left: 16px;
+  padding-right: 16px;
+  padding-bottom: 16px;
+}
+
+.modal-exit {
+  align-self: flex-start;
+  cursor: pointer;
+} */
+
+/* Modal.css */
+
+.modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6); /* dark semi-transparent background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000; /* ensure it's above other content */
+}
+
+.modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  animation: slideDownFadeIn 0.3s ease-in-out;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal-exit {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  cursor: pointer;
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #333;
+  transition: color 0.2s ease;
+}
+
+.modal-exit:hover {
+  color: #e63946; /* red tone for close action */
+}
+
+@keyframes slideDownFadeIn {
+  0% {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0px);
+    opacity: 1;
+  }
+}
+
+/* Optional: smoother focus accessibility */
+.modal:focus {
+  outline: none;
+}

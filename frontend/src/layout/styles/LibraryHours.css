@@ -1,0 +1,59 @@
+/* LibraryHours.css */
+
+.library-hours {
+  background-color: #fdfdfd;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  text-align: center;
+}
+
+.library-hours h3 {
+  font-size: 1.8rem;
+  color: #3626a7;
+  margin-bottom: 1rem;
+}
+
+.library-hours-table {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 1rem;
+  color: #333;
+}
+
+.library-hours-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid #e0e0e0;
+  text-align: left;
+}
+
+.library-hours-table tr:last-child td {
+  border-bottom: none;
+}
+
+.library-hours-table td:first-child {
+  font-weight: 600;
+  color: #241a8e;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .library-hours {
+    padding: 1.25rem 1rem;
+  }
+
+  .library-hours h3 {
+    font-size: 1.5rem;
+  }
+
+  .library-hours-table {
+    font-size: 0.95rem;
+  }
+
+  .library-hours-table td {
+    padding: 0.6rem;
+  }
+}

@@ -1,0 +1,69 @@
+/* .home-page-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+  background-color: ghostwhite;
+}
+
+.home-page-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+}
+
+.home-page-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+} */
+
+/* HomePage.css */
+
+.page {
+  padding: 2rem;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.home-page-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Left section with book of the week, events, card */
+.home-page-left,
+.home-page-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Responsive for tablets and mobile */
+@media (max-width: 992px) {
+  .home-page-container {
+    grid-template-columns: 1fr;
+  }
+
+  .home-page-left,
+  .home-page-right {
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .page {
+    padding: 1rem;
+  }
+
+  .home-page-left,
+  .home-page-right {
+    gap: 1rem;
+  }
+}

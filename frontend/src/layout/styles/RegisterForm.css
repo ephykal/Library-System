@@ -1,0 +1,103 @@
+/* RegisterForm.css */
+
+.register-form {
+  background-color: #ffffff;
+  padding: 2rem;
+  border-radius: 1rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  max-width: 400px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  animation: fadeInUp 0.4s ease-in-out;
+}
+
+.register-form h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.8rem;
+  color: #333;
+}
+
+.register-form-input-group,
+.register-form-name-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.register-form-input,
+.register-form-input-name {
+  width: 90%;
+  padding: 0.7rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 0.6rem;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease-in-out;
+}
+
+.register-form-input:focus,
+.register-form-input-name:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.2);
+}
+
+.register-form-submit {
+  padding: 0.75rem 1rem;
+  background-color: #007bff;
+  color: white;
+  font-size: 1rem;
+  border: none;
+  border-radius: 0.6rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.register-form-submit:hover {
+  background-color: #0056b3;
+}
+
+.register-form-error {
+  background-color: #ffe0e0;
+  color: #cc0000;
+  border: 1px solid #ffb3b3;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.register-form-success {
+  background-color: #e0f7e9;
+  color: #007a3d;
+  border: 1px solid #9be5c4;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.register-form-login {
+  color: #007bff;
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 0.3rem;
+}
+
+.register-form-login:hover {
+  color: #0056b3;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

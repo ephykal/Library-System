@@ -1,0 +1,71 @@
+/* Layout.css */
+
+body,
+html,
+.layout-page {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f8f9fa;
+  color: #212529;
+}
+
+/* Layout container */
+.layout-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Ensures the content fills available space */
+.layout-page > main,
+.layout-page > .outlet {
+  flex: 1;
+  padding: 2rem 1rem;
+}
+
+/* Adjust content spacing when modal is active */
+.layout-page.modal-active {
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Ensures footer sticks to the bottom */
+footer {
+  margin-top: auto;
+}
+
+/* Modal global styling — optional fallback here */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100dvh;
+  width: 100dvw;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+}
+
+/* Optional utility */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  .layout-page > main,
+  .layout-page > .outlet {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .layout-page > main,
+  .layout-page > .outlet {
+    padding: 1rem 0.75rem;
+  }
+}

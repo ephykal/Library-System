@@ -1,0 +1,68 @@
+/* ContactUs.css */
+
+.contact-us {
+  background-color: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  margin-top: 1rem;
+  color: #333;
+}
+
+.contact-us h3 {
+  font-size: 1.8rem;
+  color: #3626a7;
+  margin-bottom: 1rem;
+}
+
+.contact-us h4 {
+  font-size: 1.2rem;
+  color: #241a8e;
+  margin-top: 1rem;
+  margin-bottom: 0.3rem;
+}
+
+.contact-us p {
+  margin: 0.25rem 0;
+  font-size: 1rem;
+}
+
+.contact-us-divider {
+  height: 1px;
+  width: 60%;
+  background-color: #e0e0e0;
+  margin: 1rem auto;
+}
+
+/* Fix typo in second divider */
+.contact-us-divder {
+  height: 1px;
+  width: 60%;
+  background-color: #e0e0e0;
+  margin: 1rem auto;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+  .contact-us {
+    padding: 1rem;
+  }
+
+  .contact-us h3 {
+    font-size: 1.5rem;
+  }
+
+  .contact-us h4 {
+    font-size: 1rem;
+  }
+
+  .contact-us p {
+    font-size: 0.95rem;
+  }
+
+  .contact-us-divider,
+  .contact-us-divder {
+    width: 80%;
+  }
+}

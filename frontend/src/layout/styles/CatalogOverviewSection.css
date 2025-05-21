@@ -1,0 +1,61 @@
+/* CatalogOverviewSection.css */
+
+.catalog-overview-section {
+  /* margin-bottom: 3rem;
+  padding: 0 1rem;
+  box-sizing: border-box; */
+}
+
+.catalog-overview-section-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.catalog-overview-section h4 {
+  font-size: 1.5rem;
+  color: #222;
+  margin: 0;
+  /* flex: 1 1 auto; */
+}
+
+.catalog-overview-section-more {
+  color: #007bff;
+  font-weight: 500;
+  cursor: pointer;
+  /* flex-shrink: 0; */
+  transition: color 0.2s ease;
+}
+
+.catalog-overview-section-more:hover {
+  color: #0056b3;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .catalog-overview-section-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .catalog-overview-section h4 {
+    font-size: 1.25rem;
+  }
+
+  .catalog-overview-section-more {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog-overview-section h4 {
+    font-size: 1.125rem;
+  }
+
+  .catalog-overview-section-more {
+    font-size: 0.9rem;
+  }
+}

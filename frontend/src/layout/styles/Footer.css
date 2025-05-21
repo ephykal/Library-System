@@ -1,0 +1,116 @@
+/* .footer {
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  background-color: #212529;
+  color: #ffffff;
+}
+
+.footer-text {
+  font-size: 0.85rem;
+}
+
+.footer-text:hover {
+  color: var(--background-secondary);
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-social-cluster {
+  height: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+}
+
+.footer-social-text {
+  font-size: 0.85rem;
+  margin-right: 10px;
+}
+
+.footer-social {
+  cursor: pointer;
+  margin-right: 8px;
+  margin-left: 8px;
+} */
+
+/* Footer.css */
+
+.footer {
+  background-color: #212529;
+  color: #ffffff;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  overflow: hidden;
+}
+
+.footer-text {
+  margin: 0.25rem 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.footer-social-cluster {
+  display: flex;
+  /* gap: 0.2em; */
+  /* flex-direction: column; */
+  align-items: center;
+}
+
+.footer-social-text {
+  padding-right: 0.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.footer-text:hover {
+  color: #ffc107;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footer-social {
+  margin-right: 0.75rem;
+  font-size: 1.6rem;
+  color: #ffffff;
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.footer-social:hover {
+  color: #ffc107;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-text {
+    font-size: 1rem;
+  }
+
+  .footer-social-cluster {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .footer-social-text {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-social {
+    margin-bottom: 0.5rem;
+  }
+}

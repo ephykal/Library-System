@@ -1,0 +1,112 @@
+/* Navbar.css */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.5rem;
+  background-color: #343a40;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* Logo section */
+.navbar-logo-section {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: #ffffff;
+  gap: 0.5rem;
+}
+
+.navbar-logo-section h1 {
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+/* Right section */
+.navbar-option-section {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+/* Individual links/buttons */
+.navbar-option {
+  cursor: pointer;
+  color: #ffffff;
+  transition: color 0.3s ease;
+  text-align: center;
+}
+
+.navbar-option h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.navbar-option:hover {
+  color: #ffc107;
+}
+
+/* Link styling override */
+.navbar-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Search box */
+.navbar-search-box {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+}
+
+.navbar-search-input {
+  border: none;
+  outline: none;
+  padding: 0.4rem;
+  font-size: 0.95rem;
+  border-radius: 4px;
+  min-width: 180px;
+}
+
+.navbar-search-box search {
+  margin-left: 0.5rem;
+  font-size: 1.5rem;
+  color: #343a40;
+  cursor: pointer;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem;
+  }
+
+  .navbar-option-section {
+    width: 100%;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .navbar-search-box {
+    width: 100%;
+  }
+
+  .navbar-search-input {
+    width: 100%;
+  }
+}
