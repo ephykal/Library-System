@@ -1,0 +1,32 @@
+/* src/pages/MyBorrowedBooksPage.css */
+.my-borrowed-books {
+  padding: 16px;
+  font-family: Arial, sans-serif;
+}
+
+.my-borrowed-books h2 {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 16px;
+}
+
+.my-borrowed-books table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+}
+
+.my-borrowed-books th,
+.my-borrowed-books td {
+  padding: 12px;
+  border: 1px solid #ccc;
+  text-align: left;
+}
+
+.my-borrowed-books th {
+  background-color: #f5f5f5;
+}
+
+.my-borrowed-books td {
+  font-size: 14px;
+}

@@ -6,9 +6,15 @@ export type Book = {
   authors: string[];
   description: string;
   subjects: string[];
-  publishedDate: Date;
+  publicationDate: Date;
   publisher: string;
   pages: number;
   genre: string;
   records: [];
+  availableCopies: number;
+  addedBy: {
+    _id: string;
+    email: string;
+    role: string;
+  };
 };

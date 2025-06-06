@@ -35,3 +35,6 @@ coverage/
 
 # Optional: ignore compiled files if using TypeScript
 *.tsbuildinfo
+
+hi.ts
+**/hi.ts

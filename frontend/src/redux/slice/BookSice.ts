@@ -3,11 +3,23 @@ import axios from "axios";
 import { Book } from "../../models/Book";
 import { PageInfo } from "../../models/Page";
 
+const API_URL = "http://localhost:2300/api/v1/book-lib/books";
+
 interface BookSliceState {
   loading: boolean;
   error: boolean;
   books: Book[];
   pagingInformation: PageInfo | null;
+  selectedBook: Book | null;
+}
+
+interface QueryBooksResponse {
+  data: Book[];
+  totalItems: number;
+  currentPage: number;
+  totalPages: number;
+  limit: number;
+  count: number;
 }
 
 const initialState: BookSliceState = {
@@ -15,15 +27,14 @@ const initialState: BookSliceState = {
   error: false,
   books: [],
   pagingInformation: null,
+  selectedBook: null,
 };
 
 export const fetchAllBooks = createAsyncThunk(
   "book/all",
   async (payload, thunkAPI) => {
     try {
-      const req = await axios.get(
-        "http://localhost:2300/api/v1/book-lib/books/"
-      );
+      const req = await axios.get(`${API_URL}`);
       return req.data.data;
     } catch (e) {
       return thunkAPI.rejectWithValue(e);
@@ -31,16 +42,29 @@ export const fetchAllBooks = createAsyncThunk(
   }
 );
 
-export const queryBooks = createAsyncThunk(
+export const queryBooks = createAsyncThunk<QueryBooksResponse, string>(
   "book/query",
   async (payload: string, thunkAPI) => {
     try {
-      const req = await axios.get(
-        `http://localhost:2300/api/v1/book-lib/books/search${payload}`
+      const queryParams = new URLSearchParams(payload).toString();
+      const req = await axios.get(`${API_URL}/search?${queryParams}`);
+      return req.data;
+    } catch (error: any) {
+      return thunkAPI.rejectWithValue(error?.response?.data || error.message);
+    }
+  }
+);
+
+export const fetchBookById = createAsyncThunk(
+  "book/fetchBookById",
+  async (id: string, thunkAPI) => {
+    try {
+      const res = await axios.get(`${API_URL}/${id}`);
+      return res.data.data;
+    } catch (err: any) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message || "Fetch failed"
       );
-      return req.data.page;
-    } catch (error) {
-      return thunkAPI.rejectWithValue(error);
     }
   }
 );
@@ -72,16 +96,30 @@ export const BookSlice = createSlice({
       })
       .addCase(queryBooks.fulfilled, (state, action) => {
         state.loading = false;
-        state.books = action.payload;
+        state.books = action.payload.data;
         state.pagingInformation = {
-          totalItems: action.payload,
-          currentPage: action.payload,
-          totalPages: action.payload,
-          limit: action.payload,
-          count: action.payload,
+          totalItems: action.payload.totalItems,
+          currentPage: action.payload.currentPage,
+          totalPages: action.payload.totalPages,
+          limit: action.payload.limit,
+          count: action.payload.count,
         };
       })
       .addCase(queryBooks.rejected, (state) => {
+        state.loading = false;
+        state.error = true;
+      });
+    builder
+      .addCase(fetchBookById.pending, (state) => {
+        state.loading = true;
+        state.error = false;
+        state.selectedBook = null;
+      })
+      .addCase(fetchBookById.fulfilled, (state, action) => {
+        state.selectedBook = action.payload;
+        state.loading = false;
+      })
+      .addCase(fetchBookById.rejected, (state, action) => {
         state.loading = false;
         state.error = true;
       });

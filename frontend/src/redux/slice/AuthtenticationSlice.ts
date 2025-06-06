@@ -1,4 +1,4 @@
-import { createAsyncThunk, createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import type {
   User,
   // LoginUserPayload,
@@ -47,126 +47,6 @@ const initialState: AuthenticationSliceState = {
   errorMessage: null,
 };
 
-// export const loginUser = createAsyncThunk(
-//   "users/login",
-//   async (credentials: { email: string; password: string }, thunkAPI) => {
-//     try {
-//       const req = await axios.post(
-//         "http://localhost:2300/api/v1/book-lib/users/login",
-//         credentials
-//       );
-//       const userData = req.data.user;
-//       if (!userData.isVerified) {
-//         // Throw error to be handled
-//         return thunkAPI.rejectWithValue({
-//           message: "Email not verified",
-//           needsVerification: true,
-//           email: credentials.email,
-//         });
-//       }
-//       localStorage.setItem("userId", userData._id);
-//       localStorage.setItem("user", JSON.stringify(userData));
-//       return userData;
-//     } catch (err: any) {
-//       // return thunkAPI.rejectWithValue(error);
-//       if (err.response?.data?.needsVerification) {
-//         return thunkAPI.rejectWithValue(err.response.data);
-//       }
-//       return thunkAPI.rejectWithValue({ message: "Invalid credentials" });
-//     }
-//   }
-// );
-
-// export const registerUser = createAsyncThunk(
-//   "users/register",
-//   async (user: RegisterUserPayload, thunkAPI) => {
-//     try {
-//       const req = await axios.post(
-//         "http://localhost:2300/api/v1/book-lib/users/register",
-//         user
-//       );
-//       return req.data.user;
-//     } catch (error) {
-//       return thunkAPI.rejectWithValue(error);
-//     }
-//   }
-// );
-
-// export const fetchUser = createAsyncThunk(
-//   "users/fetch",
-//   async (payload: FetchUserPayload, thunkAPI) => {
-//     try {
-//       const req = await axios.get(
-//         `http://localhost:2300/api/v1/book-lib/users/${payload.userId}`
-//       );
-//       const user: User = req.data; // ✅ FIXED: req.data is the user
-//       console.log("Fetching user with ID:", payload.userId);
-//       console.log("Response:", req.data);
-//       return { user, property: payload.property };
-//     } catch (error: any) {
-//       const axiosError = error as import("axios").AxiosError;
-//       console.error(
-//         "Error fetching user:",
-//         axiosError?.response?.data || axiosError.message
-//       );
-//       return thunkAPI.rejectWithValue(error);
-//     }
-//   }
-// );
-
-// export const verifyEmail = createAsyncThunk(
-//   "users/verifyEmail",
-//   async (token: string, thunkAPI) => {
-//     try {
-//       const res = await axios.patch(
-//         `http://localhost:2300/api/v1/book-lib/users/verify-email/${token}`
-//       );
-//       return res.data.message;
-//     } catch (error: any) {
-//       const message =
-//         error.response?.data?.message || error.message || "Verification failed";
-//       return thunkAPI.rejectWithValue(message);
-//     }
-//   }
-// );
-
-// export const resendVerificationEmail = createAsyncThunk(
-//   "users/resendVerificationLink",
-//   async ({ email }: { email: string }, thunkAPI) => {
-//     try {
-//       const res = await axios.post(
-//         "http://localhost:2300/api/v1/book-lib/users/resend-verification-link",
-//         { email }
-//       );
-//       return res.data.message;
-//     } catch (error: any) {
-//       const message =
-//         error.response?.data?.message ||
-//         error.message ||
-//         "Could not resend verification link";
-//       return thunkAPI.rejectWithValue(message);
-//     }
-//   }
-// );
-// export const forgotPassword = createAsyncThunk(
-//   "users/forgot",
-//   async (user: ForgotPasswordPayload, thunkAPI) => {
-//     try {
-//       const req = await axios.post(
-//         "http://localhost:2300/api/v1/book-lib/users/forgot-password",
-//         user
-//       );
-//       // return req.data.user;
-//       return req.data;
-//     } catch (error: any) {
-//       const message =
-//         error.req?.data?.message || error.message || "An error occurred";
-//       return thunkAPI.rejectWithValue(message);
-//       // return thunkAPI.rejectWithValue(error);
-//     }
-//   }
-// );
-
 export const AuthenticationSlice = createSlice({
   name: "authentication",
   initialState,
@@ -209,6 +89,13 @@ export const AuthenticationSlice = createSlice({
     },
     clearNeedsVerification(state) {
       state.needsVerification = false;
+    },
+    logoutUser: (state) => {
+      state.loggedInUser = undefined;
+      // state.token = undefined;
+      localStorage.removeItem("user");
+      localStorage.removeItem("userId");
+      localStorage.removeItem("token");
     },
   },
 
@@ -283,9 +170,30 @@ export const AuthenticationSlice = createSlice({
     builder.addCase(fetchUser.rejected, (state, action: PayloadAction<any>) => {
       state.loading = false;
       state.error = true;
-      state.message =
-        action.payload?.response?.data?.message || "Failed to fetch user";
-      state.errorMessage = action.payload?.message || "Failed to fetch user";
+
+      const errorData = action.payload?.response;
+      const status = errorData?.status;
+      const errorMsg =
+        errorData?.data?.message ||
+        action.payload?.message ||
+        "Failed to fetch user";
+
+      state.message = errorMsg;
+      state.errorMessage = errorMsg;
+
+      // ✅ If user not found or unauthorized, force logout
+      if (
+        status === 404 ||
+        status === 401 ||
+        errorMsg.toLowerCase().includes("not found") ||
+        errorMsg.toLowerCase().includes("unauthorized")
+      ) {
+        state.loggedInUser = undefined;
+        // state.token = undefined;
+        localStorage.removeItem("user");
+        localStorage.removeItem("userId");
+        localStorage.removeItem("token");
+      }
     });
 
     builder.addCase(forgotPassword.pending, (state) => {

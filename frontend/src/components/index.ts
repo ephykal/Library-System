@@ -12,6 +12,8 @@ import { CatalogOverview } from "./CatalogOverview/CatalogOverview";
 import { BookCard } from "./BookCard/BookCard";
 import { BookCarousel } from "./BookCarousel/BookCarousel";
 import { CataloagSearch } from "./CatalogSearch/CatalogSearch";
+import { BorrowBookButton } from "./Borrow/BorrwoButtone";
+import { ReturnBookButton } from "./Borrow/ReturnBookButton";
 
 export {
   Modal,
@@ -28,4 +30,6 @@ export {
   BookCard,
   BookCarousel,
   CataloagSearch,
+  BorrowBookButton,
+  ReturnBookButton,
 };

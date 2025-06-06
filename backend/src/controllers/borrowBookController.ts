@@ -13,7 +13,7 @@ const borrowBook = async (req: Request, res: Response) => {
       return res.status(404).json({ message: "Book not found" });
     }
 
-    if (bookDoc.avaliableCopies < 1) {
+    if (bookDoc.availableCopies < 1) {
       Logger.warn("Book not available");
       return res.status(400).json({ message: "Book not available" });
     }
@@ -51,31 +51,51 @@ const borrowBook = async (req: Request, res: Response) => {
       });
     }
 
-    if (new Date(dueDate).getTime() < Date.now()) {
+    const now = new Date();
+    const due = dueDate
+      ? new Date(dueDate)
+      : new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+    const maxDueDate = new Date(now.getTime() + 14 * 24 * 60 * 60 * 1000);
+
+    if (due < now) {
       Logger.warn("Due date cannot be in the past");
       return res
         .status(400)
         .json({ message: "Due date cannot be in the past" });
     }
 
+    if (due > maxDueDate) {
+      Logger.warn("Due date cannot exceed 14 days from today");
+      return res
+        .status(400)
+        .json({ message: "Due date cannot exceed 14 days from today" });
+    }
+
     const borrow = new Borrow({
-      user,
-      book,
-      dueDate,
+      user: userDoc._id,
+      book: bookDoc._id,
+      borrowDate: now,
+      dueDate: due,
+      isReturned: false,
+      status: "borrowed",
     });
 
     await borrow.save();
-    bookDoc.avaliableCopies -= 1;
+    bookDoc.availableCopies -= 1;
 
-    if (bookDoc.avaliableCopies === 0) {
-      bookDoc.isAvaliable = false;
+    if (bookDoc.availableCopies === 0) {
+      bookDoc.isAvailable = false;
     }
 
-    await bookDoc.save();
+    await bookDoc.save({ validateBeforeSave: false });
+
+    const populatedBorrow = await Borrow.findById(borrow._id)
+      .populate("user", "name email")
+      .populate("book", "title authors");
 
     res
       .status(201)
-      .json({ success: true, message: "Book borrowed", data: borrow });
+      .json({ success: true, message: "Book borrowed", data: populatedBorrow });
   } catch (error) {
     Logger.error("Borrowing failed", error);
     res
@@ -125,8 +145,8 @@ const returnBook = async (req: Request, res: Response) => {
 
     const book = await Book.findById((borrow.book as any)._id);
     if (book) {
-      book.avaliableCopies += 1;
-      book.isAvaliable = true;
+      book.availableCopies += 1;
+      book.isAvailable = true;
       await book.save();
     } else {
       Logger.warn("Book not found while returning");
@@ -135,8 +155,8 @@ const returnBook = async (req: Request, res: Response) => {
         .json({ message: "Book not found while returning" });
     }
 
-    if (book.avaliableCopies === 1) {
-      book.isAvaliable = true;
+    if (book.availableCopies === 1) {
+      book.isAvailable = true;
     }
 
     res
@@ -150,26 +170,65 @@ const returnBook = async (req: Request, res: Response) => {
   }
 };
 
+// const getUserBorrowHistory = async (req: Request, res: Response) => {
+//   try {
+//     const { user } = req.body;
+//     if (!user) {
+//       Logger.warn("User information is missing in the request");
+//       return res.status(400).json({ message: "User information is missing" });
+//     }
+
+//     // Optionally verify the user exists
+//     const userDoc = await User.findById(user);
+//     if (!userDoc) {
+//       Logger.warn("User not found");
+//       return res.status(404).json({ message: "User not found" });
+//     }
+
+//     // Use the 'user' field to filter Borrow records
+//     const records = await Borrow.find({
+//       user: userDoc._id,
+//     })
+//       .populate("book", "title authors genre")
+//       .sort({ borrowDate: -1 });
+
+//     if (records.length === 0) {
+//       Logger.warn("No records found for this user");
+//       return res
+//         .status(404)
+//         .json({ message: "No records found for this user" });
+//     }
+
+//     return res
+//       .status(200)
+//       .json({ success: true, count: records.length, data: records });
+//   } catch (error) {
+//     Logger.error("Failed to fetch borrow history", error);
+//     return res.status(500).json({
+//       message: "Failed to fetch borrow history",
+//       details: (error as Error).message,
+//     });
+//   }
+// };
+
 const getUserBorrowHistory = async (req: Request, res: Response) => {
   try {
-    const { user } = req.body;
-    if (!user) {
-      Logger.warn("User information is missing in the request");
+    const userId = req.query.user as string;
+
+    if (!userId || userId.trim() === "") {
+      Logger.warn("User information is missing in the query");
       return res.status(400).json({ message: "User information is missing" });
     }
 
-    // Optionally verify the user exists
-    const userDoc = await User.findById(user);
+    const userDoc = await User.findById(userId);
     if (!userDoc) {
       Logger.warn("User not found");
       return res.status(404).json({ message: "User not found" });
     }
 
-    // Use the 'user' field to filter Borrow records
-    const records = await Borrow.find({
-      user: userDoc._id,
-    })
+    const records = await Borrow.find({ user: userDoc._id })
       .populate("book", "title authors genre")
+      .populate("user", "name email")
       .sort({ borrowDate: -1 });
 
     if (records.length === 0) {
@@ -179,9 +238,11 @@ const getUserBorrowHistory = async (req: Request, res: Response) => {
         .json({ message: "No records found for this user" });
     }
 
-    return res
-      .status(200)
-      .json({ success: true, count: records.length, data: records });
+    return res.status(200).json({
+      success: true,
+      count: records.length,
+      data: records,
+    });
   } catch (error) {
     Logger.error("Failed to fetch borrow history", error);
     return res.status(500).json({
@@ -219,12 +280,19 @@ const checkBookStatus = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Borrowed book not found" });
     }
 
+    // res.status(200).json({
+    //   status: borrow.status === "borrowed",
+    //   bookStatus: borrow.status,
+    //   borrowedBy: borrow.status === "borrowed" ? borrow.user : null,
+    //   isBorrowed: book.isAvailable,
+    //   borrowedsBy: book.isAvailable === true ? book.addedBy : null,
+    // });
+
     res.status(200).json({
-      status: borrow.status === "borrowed",
-      bookStatus: borrow.status,
-      borrowedBy: borrow.status === "borrowed" ? borrow.user : null,
-      isBorrowed: book.isAvaliable,
-      borrowedsBy: book.isAvaliable === true ? book.addedBy : null,
+      isCurrentlyBorrowed: !book.isAvailable,
+      borrowStatus: borrow.status,
+      borrowedByUser: borrow.status === "borrowed" ? borrow.user : null,
+      addedByUser: book.addedBy || null,
     });
   } catch (error) {
     Logger.error("Internal server error", error);
@@ -246,7 +314,10 @@ const getOverdueBooks = async (req: Request, res: Response) => {
       .populate("book", "title authors");
 
     // overdueBooks.isOverdue = true;
-    res.status(203).json(overdueBooks);
+    // res.status(203).json(overdueBooks);
+    res
+      .status(200)
+      .json({ success: true, count: overdueBooks.length, data: overdueBooks });
   } catch (error) {
     res.status(500).json({ message: "Server error", error });
   }

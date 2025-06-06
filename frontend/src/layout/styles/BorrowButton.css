@@ -1,0 +1,81 @@
+/* BorrowBookButton.css */
+
+.borrow-button-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 1rem auto;
+  max-width: 300px;
+  /* padding: 1rem; */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
+  border-radius: 10px;
+  transition: box-shadow 0.3s ease;
+}
+
+.borrow-button-container:hover {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+
+.borrow-button-container button {
+  padding: 0.75rem 1.5rem;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  width: 100%;
+}
+
+.borrow-button-container button:hover:not(:disabled) {
+  background-color: #45a049;
+  transform: scale(1.02);
+}
+
+.borrow-button-container button:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+.success,
+.error {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+  padding: 0.5rem 0.75rem;
+  width: 100%;
+  text-align: center;
+  border-radius: 5px;
+}
+
+.success {
+  background-color: #e6f7e6;
+  color: #2e7d32;
+  border: 1px solid #b2dfdb;
+}
+
+.error {
+  background-color: #fdecea;
+  color: #c62828;
+  border: 1px solid #f5c6cb;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .borrow-button-container {
+    padding: 0.75rem;
+    max-width: 90%;
+  }
+
+  .borrow-button-container button {
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .success,
+  .error {
+    font-size: 0.9rem;
+  }
+}

@@ -1,37 +1,85 @@
+
+
+/* CataloagSearch.css */
+
 .catalog-search {
   width: 100%;
-  height: fit-content;
+  padding: 2rem;
+  box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 1rem;
+  gap: 2rem;
+}
+
+.catalog-search h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #222;
 }
 
 .catalog-search-advanced-search-section {
-  width: 98.75%;
-  height: fit-content;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  row-gap: 1rem;
+  background-color: #f9f9f9;
+  padding: 1.5rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
 }
 
+/* Books grid */
 .catalog-search-item-area {
-  width: 100%;
-  height: fit-content;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  row-gap: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
 }
 
-.catalog-search-pges {
-  width: 100%;
-  height: fit-content;
+/* Pagination (future-proofing) */
+.catalog-search-pages {
   display: flex;
   justify-content: center;
-  align-items: center;
+  margin-top: 2rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .catalog-search {
+    padding: 1.5rem;
+  }
+
+  .catalog-search h2 {
+    font-size: 1.4rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .catalog-search {
+    padding: 1rem;
+    gap: 1.5rem;
+  }
+
+  .catalog-search h2 {
+    font-size: 1.25rem;
+  }
+
+  .catalog-search-item-area {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .catalog-search {
+    padding: 0.8rem;
+    gap: 1rem;
+  }
+
+  .catalog-search h2 {
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .catalog-search-item-area {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-search-advanced-search-section {
+    padding: 1rem;
+  }
 }
