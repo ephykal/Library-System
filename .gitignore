@@ -1,28 +1,30 @@
-# Ignore environment files
+# Environment files
 .env
-/.env
+**/.env
 
-# Ignore node_modules everywhere
+# Node modules
 node_modules/
 **/node_modules/
 
-# Ignore dist or build folders
+# Build output
 dist/
 **/dist/
 build/
 **/build/
 
-# Ignore log files and logs directories
+# Log files
 *.log
 logs/
 **/logs/
 
-# Ignore cache and temp files
+# Cache and temporary files
 .cache/
 **/.cache/
 
-# OS and Editor-specific files
+# OS-specific files
 .DS_Store
+
+# Editor-specific files
 *.swp
 *.swo
 *.swn
@@ -33,8 +35,14 @@ logs/
 coverage/
 **/coverage/
 
-# Optional: ignore compiled files if using TypeScript
+# TypeScript build info
 *.tsbuildinfo
 
+# Custom project-specific files
 hi.ts
 **/hi.ts
+# Ignore all .env files in any directory
+# Ignore all node_modules directories in any directory
+# Ignore all dist directories in any directory
+# Ignore all build directories in any directory
+# Ignore all log files in any directory   
