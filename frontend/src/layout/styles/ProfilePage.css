@@ -1,78 +1,173 @@
-/* ProfilePage.css */
-
+/* Container Styles */
 .page {
-  padding: 2rem;
-  background-color: #f9f9ff;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f9f9f9;
   min-height: 100vh;
 }
 
 .page-container {
-  max-width: 900px;
+  max-width: 1000px;
   margin: 0 auto;
-  background-color: #ffffff;
-  border-radius: 12px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  background: #ffffff;
+  border-radius: 10px;
   padding: 2rem;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
 }
 
+/* Profile Info */
 .profile-name {
+  text-align: center;
   font-size: 2rem;
-  text-align: center;
-  color: #3626a7;
-  margin-bottom: 2rem;
-}
-
-.profile-page-cols {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  align-items: center;
-}
-
-.profile-page-cols p {
-  font-size: 1rem;
+  margin-bottom: 1rem;
   color: #333;
-  width: 100%;
-  max-width: 600px;
-  text-align: center;
+}
+
+.profile-details-section {
+  background-color: #fafafa;
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  border-left: 4px solid #343a40;
+}
+
+.profile-details-section p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
 }
 
 .logout-button {
-  padding: 0.75rem 1.5rem;
-  font-size: 1rem;
-  background-color: #e63946;
-  color: #fff;
+  background-color: #dc3545;
+  color: white;
+  padding: 0.5rem 1.2rem;
   border: none;
-  border-radius: 8px;
+  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
-  margin-top: 1.5rem;
+  margin-top: 1rem;
+  transition: background-color 0.3s ease;
 }
 
 .logout-button:hover {
-  background-color: #d62828;
+  background-color: #c82333;
 }
 
-/* Responsive Design */
-@media (min-width: 768px) {
-  .profile-page-cols {
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 2rem;
+/* Heading */
+.borrowed-books-heading {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+/* Table Container */
+.borrowed-books-table-container {
+  overflow-x: auto;
+  margin-bottom: 2rem;
+  border-radius: 8px;
+}
+
+/* Table Styles */
+.borrowed-books-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+  background-color: #fff;
+  border: 1px solid #e1e1e1;
+}
+
+.borrowed-books-table thead {
+  background-color: #343a40;
+  color: #fff;
+}
+
+.borrowed-books-table th,
+.borrowed-books-table td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #ddd;
+  font-size: 0.95rem;
+}
+
+/* Row striping */
+.borrowed-books-table tbody tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+/* Hover effect */
+.borrowed-books-table tbody tr:hover {
+  background-color: #f1f1f1;
+}
+
+/* Overdue Row Styling */
+.overdue-row {
+  background-color: #fff4f4 !important;
+}
+
+.overdue-status {
+  color: #dc3545;
+  font-weight: bold;
+}
+
+.not-overdue-status {
+  color: #28a745;
+  font-weight: bold;
+}
+
+/* Fine styling */
+.fine-amount {
+  font-weight: bold;
+  color: #333;
+}
+
+/* Button inside table */
+.borrowed-books-table td button {
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.borrowed-books-table td button:hover {
+  background-color: #218838;
+}
+
+/* Messages */
+.loading-message,
+.error-message,
+.no-borrowed-books-message {
+  text-align: center;
+  font-size: 1.1rem;
+  margin: 2rem 0;
+  color: #555;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 768px) {
+  .profile-details-section p {
+    font-size: 0.95rem;
   }
 
-  .profile-page-left-column,
-  .profile-page-right-column {
-    flex: 1;
-    display: block;
-  }
-
-  .profile-page-cols p {
-    text-align: left;
+  .borrowed-books-table th,
+  .borrowed-books-table td {
+    font-size: 0.85rem;
+    padding: 0.5rem;
   }
 
   .logout-button {
-    align-self: flex-start;
+    width: 100%;
+    padding: 0.6rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .profile-name {
+    font-size: 1.5rem;
+  }
+
+  .borrowed-books-heading {
+    font-size: 1.25rem;
   }
 }

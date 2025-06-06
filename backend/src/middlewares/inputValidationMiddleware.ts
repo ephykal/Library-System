@@ -14,18 +14,19 @@ export const validateBook = (
   next: NextFunction
 ) => {
   const validateBookSchema = Joi.object({
-    title: Joi.string().required().min(3).max(50).trim(),
-    authors: Joi.string().required().trim().min(3).max(50),
+    title: Joi.string().required().min(3).max(500).trim(),
+    authors: Joi.string().required().trim().min(3).max(500),
     genre: Joi.string().trim().required().max(50).min(3),
     isbn: Joi.string().required().trim().min(3).max(50),
-    description: Joi.string().required().min(3).max(50).trim(),
-    publishedDate: Joi.date().required(),
-    avaliableCopies: Joi.number().required().min(0).default(5),
-    isAvaliable: Joi.boolean().default(true),
+    description: Joi.string().required().min(3).max(5000).trim(),
+    publicationDate: Joi.date().required(),
+    availableCopies: Joi.number().required().min(0).default(5),
+    isAvailable: Joi.boolean().default(true),
     subjects: Joi.string().optional(),
     publisher: Joi.string().optional(),
     pages: Joi.number().required(),
     records: Joi.string().optional(),
+    addedBy: Joi.string().optional(),
   });
 
   const { error } = validateBookSchema.validate(req.body, {
@@ -52,9 +53,9 @@ export const validateBookUpdateInput = (
     genre: Joi.string().trim().required().max(50).min(3),
     isbn: Joi.string().required().trim().min(3).max(50),
     description: Joi.string().required().min(3).max(50).trim(),
-    publishedDate: Joi.date().required(),
-    avaliableCopies: Joi.number().required().min(0).default(5),
-    isAvaliable: Joi.boolean().default(true),
+    publicationDate: Joi.date().required(),
+    availableCopies: Joi.number().required().min(0).default(5),
+    isAvailable: Joi.boolean().default(true),
   }).min(1);
 
   const { error } = validateBookUpdateInputSchema.validate(req.body, {

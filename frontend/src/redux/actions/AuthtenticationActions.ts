@@ -8,14 +8,13 @@ import type {
   ForgotPasswordPayload,
 } from "../../models/User";
 
+const API_URL = "http://localhost:2300/api/v1/book-lib/users";
+
 export const loginUser = createAsyncThunk(
   "users/login",
   async (credentials: { email: string; password: string }, thunkAPI) => {
     try {
-      const req = await axios.post(
-        "http://localhost:2300/api/v1/book-lib/users/login",
-        credentials
-      );
+      const req = await axios.post(`${API_URL}/login`, credentials);
       const userData = req.data.user;
 
       localStorage.setItem("userId", userData._id);
@@ -40,10 +39,7 @@ export const registerUser = createAsyncThunk(
   "users/register",
   async (user: RegisterUserPayload, thunkAPI) => {
     try {
-      const req = await axios.post(
-        "http://localhost:2300/api/v1/book-lib/users/register",
-        user
-      );
+      const req = await axios.post(`${API_URL}/register`, user);
       return req.data.user;
     } catch (error: any) {
       const message =
@@ -60,10 +56,8 @@ export const fetchUser = createAsyncThunk(
   "users/fetch",
   async (payload: FetchUserPayload, thunkAPI) => {
     try {
-      const req = await axios.get(
-        `http://localhost:2300/api/v1/book-lib/users/${payload.userId}`
-      );
-      const user: User = req.data; // ✅ FIXED: req.data is the user
+      const req = await axios.get(`${API_URL}/${payload.userId}`);
+      const user: User = req.data;
       console.log("Fetching user with ID:", payload.userId);
       console.log("Response:", req.data);
       return { user, property: payload.property };
@@ -84,9 +78,7 @@ export const verifyEmail = createAsyncThunk(
   "users/verifyEmail",
   async (token: string, thunkAPI) => {
     try {
-      const res = await axios.patch(
-        `http://localhost:2300/api/v1/book-lib/users/verify-email/${token}`
-      );
+      const res = await axios.patch(`${API_URL}/verify-email/${token}`);
       return res.data.message;
     } catch (error: any) {
       const message =
@@ -100,10 +92,7 @@ export const resendVerificationEmail = createAsyncThunk(
   "users/resend-verification",
   async ({ email }: { email: string }, thunkAPI) => {
     try {
-      const res = await axios.post(
-        "http://localhost:2300/api/v1/book-lib/users/resend-verification",
-        { email }
-      );
+      const res = await axios.post(`${API_URL}/resend-verification`, { email });
       return res.data.message;
     } catch (error: any) {
       const message =
@@ -118,17 +107,12 @@ export const forgotPassword = createAsyncThunk(
   "users/forgot",
   async (user: ForgotPasswordPayload, thunkAPI) => {
     try {
-      const req = await axios.post(
-        "http://localhost:2300/api/v1/book-lib/users/forgot-password",
-        user
-      );
-      // return req.data.user;
+      const req = await axios.post(`${API_URL}/forgot-password`, user);
       return req.data;
     } catch (error: any) {
       const message =
         error.req?.data?.message || error.message || "An error occurred";
       return thunkAPI.rejectWithValue(message);
-      // return thunkAPI.rejectWithValue(error);
     }
   }
 );

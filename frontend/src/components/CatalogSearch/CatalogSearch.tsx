@@ -6,6 +6,8 @@ import "../../layout/styles/CataloagSearch.css";
 import { AppDispatch, RootState } from "../../redux/ReduxStore";
 import { queryBooks } from "../../redux/slice/BookSice";
 import { BookCard } from "../BookCard/BookCard";
+import { CatalogAdvancedSearch } from "../CatalogAdvancedSearch/CatalogAdvancedSearch";
+import { CatalogSearchPageNavigator } from "../CatalogSearchPageNavigator/CatalogSearchPageNavigator";
 
 export const CataloagSearch: React.FC = () => {
   const bookState = useSelector((state: RootState) => state.book);
@@ -13,17 +15,31 @@ export const CataloagSearch: React.FC = () => {
 
   const location = useLocation();
 
+  // useEffect(() => {
+  //   dispatch(queryBooks(location.search));
+  // }, [location.search]);
+
   useEffect(() => {
-    dispatch(queryBooks(location.search));
+    const params = new URLSearchParams(location.search);
+    const queryObj = Object.fromEntries(params.entries());
+    const queryString = new URLSearchParams(queryObj).toString();
+    dispatch(queryBooks(queryString));
   }, [location.search]);
 
+  //  useEffect(() => {
+  //    if (location.search) {
+  //      dispatch(queryBooks(location.search));
+  //    }
+  //  }, [location.search]);
   return (
     <div className="catalog-search">
-      <div className="catalog-search-advanced-search-section"></div>
+      <div className="catalog-search-advanced-search-section">
+        <CatalogAdvancedSearch />
+      </div>
       {!bookState.loading ? (
         <>
           <h2>
-            Displaying {bookState.pagingInformation?.totalPages} books out of{" "}
+            Displaying {bookState.pagingInformation?.count} books out of{" "}
             {bookState.pagingInformation?.totalItems}
           </h2>
           <div className="catalog-search-item-area">
@@ -32,7 +48,9 @@ export const CataloagSearch: React.FC = () => {
             ))}
           </div>
 
-          <div className="catalog-search-pages"></div>
+          <div className="catalog-search-pages">
+            <CatalogSearchPageNavigator />
+          </div>
         </>
       ) : (
         <></>

@@ -19,10 +19,6 @@ export const LoginRegisterModal: React.FC = () => {
     dispatch(setDisplayLogin(false));
   };
 
-  // const toggleLogin = () => {
-  //   setLogin(login);
-  // };
-
   const toggleLogin = () => {
     setLogin((prevLogin) => !prevLogin);
   };
@@ -39,18 +35,6 @@ export const LoginRegisterModal: React.FC = () => {
     };
   }, [authState.loggedInUser]);
 
-  // return (
-  //   <Modal
-  //     content={
-  //       login ? (
-  //         <LoginForm toggleRegister={toggleLogin} />
-  //       ) : (
-  //         <RegisterForm toggleLogin={toggleLogin} />
-  //       )
-  //     }
-  //     toggleModal={closeModal}
-  //   />
-  // );
   const getModalContent = () => {
     if (authState.needsVerification) {
       return <ResendVerificationForm />;

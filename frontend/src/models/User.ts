@@ -11,6 +11,7 @@ export type User = {
   role: "user" | "admin";
   isVerified: boolean;
   authProvider: "local" | "google";
+  token: string;
 };
 
 export interface LoginUserPayload {

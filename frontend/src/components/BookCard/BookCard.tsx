@@ -12,7 +12,7 @@ export const BookCard: React.FC<BookCardProps> = ({ book }) => {
   const navigate = useNavigate();
 
   const displayBook = () => {
-    navigate(`/resource/${book.isbn}`);
+    navigate(`/resource/${book._id}`);
   };
 
   return (

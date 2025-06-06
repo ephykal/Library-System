@@ -6,6 +6,7 @@ import {
   getBookById,
   searchByTitleAndAuthor,
   updateBook,
+  getBookByISBN,
 } from "../controllers/bookController";
 import { authUser } from "../middlewares/authMiddleware";
 import { upload } from "../middlewares/upload";
@@ -24,9 +25,11 @@ router.post(
   validateBook,
   createBook
 );
+
 router.get("/", getAllBooks);
 router.get("/search", searchByTitleAndAuthor);
 router.get("/:id", validateObjectId, getBookById);
+router.get("/isbn/:isbn", getBookByISBN);
 router.put(
   "/update-book/:id",
   authUser,

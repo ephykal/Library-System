@@ -1,0 +1,123 @@
+.catalog-search-page-navigator {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+  background-color: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.catalog-search-page-navigator-navigate {
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  color: #2d7aee;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  user-select: none;
+}
+
+.catalog-search-page-navigator-navigate:hover {
+  background-color: #2d7aee;
+  color: white;
+}
+
+.catalog-search-page-number {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.catalog-search-page-number p {
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  border: 1px solid #e0e0e0;
+  background-color: #f9f9f9;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #333;
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.catalog-search-page-number p:hover {
+  background-color: #e6f0ff;
+  border-color: #2d7aee;
+  color: #2d7aee;
+}
+
+.catalog-search-page-number .number-active {
+  background-color: #2d7aee;
+  color: white;
+  font-weight: bold;
+  border: 1px solid #2d7aee;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  .catalog-search-page-navigator {
+    flex-direction: column;
+    gap: 0.8rem;
+  }
+
+  .catalog-search-page-number {
+    justify-content: center;
+  }
+
+  .catalog-search-page-navigator-navigate {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.95rem;
+  }
+
+  .catalog-search-page-number p {
+    font-size: 0.9rem;
+    padding: 0.4rem 0.7rem;
+  }
+}
+
+/* .catalog-search-page-navigator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+.catalog-search-page-number {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.catalog-search-page-number p,
+.catalog-search-page-navigator-navigate {
+  cursor: pointer;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  background-color: #f0f0f0;
+  color: #333;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+}
+
+.catalog-search-page-number p:hover,
+.catalog-search-page-navigator-navigate:hover {
+  background-color: #e0e0e0;
+}
+
+.number-active {
+  background-color: #333;
+  color: #fff;
+}
+
+.disabled {
+  cursor: default;
+  color: #aaa;
+  background-color: transparent;
+} */

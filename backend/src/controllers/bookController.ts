@@ -12,8 +12,8 @@ const createBook = async (req: Request, res: Response) => {
       authors,
       genre,
       description,
-      avaliableCopies,
-      publishedDate,
+      availableCopies,
+      publicationDate,
       pages,
     } = req.body;
 
@@ -25,8 +25,8 @@ const createBook = async (req: Request, res: Response) => {
       authors,
       genre,
       description,
-      avaliableCopies,
-      publishedDate,
+      availableCopies,
+      publicationDate,
       pages,
       coverImage,
       addedBy: user._id,
@@ -97,6 +97,18 @@ const getBookById = async (req: Request, res: Response) => {
   }
 };
 
+const getBookByISBN = async (req: Request, res: Response) => {
+  try {
+    const isbn = req.params.isbn;
+    const book = await Book.findOne({ isbn }).populate("addedBy", "email role");
+    if (!book) return res.status(404).json({ message: "Book not found" });
+    return res.status(200).json({ success: true, data: book });
+  } catch (error) {
+    Logger.error("Error fetching book by ISBN", error);
+    return res.status(500).json({ errMessage: "Failed to fetch book by ISBN" });
+  }
+};
+
 const updateBook = async (req: Request, res: Response) => {
   try {
     const id = req.params.id;
@@ -129,7 +141,7 @@ const updateBook = async (req: Request, res: Response) => {
 
     if (
       user.role !== "admin" &&
-      book.addedBy.toString() !== user._id.toString()
+      (!book.addedBy || book.addedBy.toString() !== user._id.toString())
     ) {
       return res
         .status(403)
@@ -182,37 +194,42 @@ const deleteBook = async (req: Request, res: Response) => {
 
 const searchByTitleAndAuthor = async (req: Request, res: Response) => {
   try {
-    const { search, authors, genre, page = 1, limit = 10 } = req.query;
+    const {
+      title,
+      author,
+      genre,
+      isbn,
+      subject,
+      description,
+      page = 1,
+      limit = 30,
+    } = req.query;
+
     const query: any = {};
 
-    if (search) {
-      const searchRegex = new RegExp(search as string, "i");
-      query.$or = [
-        { title: searchRegex },
-        { authors: searchRegex },
-        { genre: searchRegex },
-        { isbn: searchRegex },
-        { description: searchRegex },
-        { subject: searchRegex },
-      ];
+    if (title) {
+      query.title = { $regex: title as string, $options: "i" };
     }
 
-    // Apply genre filter if provided (in addition to search)
-    if (genre) {
-      if (query.$or) {
-        query.$and = [{ $or: query.$or }, { genre }];
-        delete query.$or;
-      } else {
-        query.genre = genre;
-      }
+    if (author) {
+      // Match within the authors array
+      query.authors = { $regex: author as string, $options: "i" };
     }
-    if (authors) {
-      if (query.$or) {
-        query.$and = [{ $or: query.$or }, { authors }];
-        delete query.$or;
-      } else {
-        query.authors = authors;
-      }
+
+    if (genre) {
+      query.genre = { $regex: genre as string, $options: "i" };
+    }
+
+    if (isbn) {
+      query.isbn = { $regex: isbn as string, $options: "i" };
+    }
+
+    if (subject) {
+      query.subject = { $regex: subject as string, $options: "i" };
+    }
+
+    if (description) {
+      query.description = { $regex: description as string, $options: "i" };
     }
 
     const skip = (Number(page) - 1) * Number(limit);
@@ -250,4 +267,5 @@ export {
   updateBook,
   deleteBook,
   searchByTitleAndAuthor,
+  getBookByISBN,
 };

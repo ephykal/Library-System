@@ -20,7 +20,7 @@ const router = express.Router();
 
 router.post("/", validateBorrowBookInput, borrowBook);
 
-router.get("/user-borrow-history", authUser, getUserBorrowHistory);
+router.get("/user", getUserBorrowHistory);
 router.get("/", authUser, getAllBorrowedBooks);
 router.get("/overdue", authUser, getOverdueBooks);
 router.get(
@@ -30,6 +30,6 @@ router.get(
   checkBookStatus
 );
 
-router.put("/return/:id", validateObjectId, returnBook);
+router.patch("/return/:id", validateObjectId, returnBook);
 
 export default router;

@@ -6,12 +6,12 @@ export interface IBook extends Document {
   genre: string;
   isbn: string;
   description: string;
-  publishedDate: Date;
-  avaliableCopies: number;
+  publicationDate: Date;
+  availableCopies: number;
   coverImage?: string;
-  addedBy: mongoose.Schema.Types.ObjectId;
-  isAvaliable: boolean;
-  pages: number;
+  addedBy?: mongoose.Schema.Types.ObjectId;
+  isAvailable: boolean;
+  pages?: number;
   subjects?: string[];
   publisher?: string;
   records?: string[];
@@ -23,7 +23,7 @@ const bookSchema: Schema<IBook> = new Schema<IBook>(
       type: String,
       required: [true, "Please add a book title"],
       trim: true,
-      maxlength: [50, "Max length can not exceed 50 characters"],
+      maxlength: [500, "Max length can not exceed 500 characters"],
       minlengh: [3, "Minimum length can not be less than 3 characters"],
     },
     isbn: {
@@ -38,7 +38,7 @@ const bookSchema: Schema<IBook> = new Schema<IBook>(
       type: [String],
       required: [true, "please add at leaset one author"],
       trim: true,
-      maxlength: [50, "Max length can not exceed 50 characters"],
+      maxlength: [500, "Max length can not exceed 500 characters"],
       minlength: [3, "Minimum length can not be less than 3 characters"],
       validate: [
         (val: string[]) => val.length > 0,
@@ -49,31 +49,31 @@ const bookSchema: Schema<IBook> = new Schema<IBook>(
       type: String,
       required: [true, "Please add the type of genre"],
       trim: true,
-      maxlength: [50, "Maxlength can not exceed 50 characters"],
+      maxlength: [20, "Maxlength can not exceed 20 characters"],
       minlength: [3, "minimum length can not be less than 3 characters"],
     },
     description: {
       type: String,
       required: [true, "Please add book description"],
       trim: true,
-      maxlength: [50, "Maxlength can not exceed 50 characters"],
+      maxlength: [5000, "Maxlength can not exceed 5000 characters"],
       minlength: [3, "minimum length can not be less than 3 characters"],
     },
     coverImage: {
       type: String,
     },
-    avaliableCopies: {
+    availableCopies: {
       type: Number,
       default: 5,
-      required: [true, "please add the number of avaliable copies"],
+      required: [true, "please add the number of available copies"],
     },
-    publishedDate: { type: Date, required: true },
+    publicationDate: { type: Date, required: true },
     addedBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
-      required: true,
+      // required: true,
     },
-    isAvaliable: { type: Boolean, default: true },
+    isAvailable: { type: Boolean, default: true },
     pages: {
       type: Number,
       required: [true, "Please the number of book pages"],
